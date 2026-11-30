@@ -43,6 +43,84 @@ export function classifyOp(op: DiffOp): EditKind {
     return 1 - levenshtein(before, after) / longest >= FORM_RATIO ? "form" : "content";
 }
 
+// French negation: restoring or dropping the "ne" / "n'" of a negation the sentence ALREADY
+// carries ("Je me souviens pas" -> "Je ne me souviens pas") does not change the meaning: FORM.
+// Adding or removing the negating word itself ("pas", "jamais"…) inverts it and stays CONTENT,
+// so the partner must be an UNCHANGED word of the same sentence. Skeletons (accent-free).
+const NE_WORDS = new Set(["ne", "n"]);
+const NEGATION_WORDS = new Set(["pas", "plus", "jamais", "rien", "personne", "aucun", "aucune", "guere"]);
+// Elided pronoun unfolded with the "n'" ("j'ai pas" -> "je n'ai pas", "c'est" -> "ce n'est").
+const ELIDED = new Set(["j", "c", "m", "t", "s", "l", "d", "qu"]);
+const SENTENCE_END = /[.!?…\n]/;
+
+/** Skeleton of a word present in both versions (unchanged, or only its accents/case fixed). */
+function keptWord(op: DiffOp): string | null {
+    if (op.type === "equal") return skeletonOf(op.text);
+    if (op.type === "replace" && skeletonOf(op.old ?? "") === skeletonOf(op.text)) return skeletonOf(op.text);
+    return null;
+}
+
+/** Does this run of ops (one sentence) keep a negating word, "nulle part" included? */
+function keepsNegation(ops: readonly DiffOp[]): boolean {
+    const words = ops.map(keptWord).filter((w): w is string => w !== null && w !== "");
+    return words.some((w, k) => NEGATION_WORDS.has(w) || (w === "nulle" && words[k + 1] === "part"));
+}
+
+/** "j" <-> "je", "c" <-> "ce", "qu" <-> "que"… (either direction). */
+function isElision(a: string, b: string): boolean {
+    return (ELIDED.has(a) && b === `${a}e`) || (ELIDED.has(b) && a === `${b}e`);
+}
+
+/**
+ * Kind of every op, with the sentence context that a single op lacks: an inserted/deleted
+ * "ne" / "n'" is FORM when its sentence keeps a negating word, and so is the elided pronoun
+ * unfolded (or folded) next to it. Everything else is classifyOp.
+ *
+ * The word diff aligns the elided forms two ways, both handled:
+ * - « j'ai » -> « je n'ai »: replace j->je, then insert "n" (and the reverse: replace je->j, delete "n");
+ * - « je n'ai » -> « j'ai »: delete "je", then replace n->j (and the reverse: insert "je", replace j->n).
+ */
+export function classifyOps(ops: readonly DiffOp[]): EditKind[] {
+    const kinds = ops.map(classifyOp);
+    // Sentence index of each op: a new sentence starts after an op holding . ! ? … or a line break.
+    const sentenceOf: number[] = [];
+    let sentence = 0;
+    for (const op of ops) {
+        sentenceOf.push(sentence);
+        if (SENTENCE_END.test(op.text)) sentence++;
+    }
+    const negated = (s: number) => keepsNegation(ops.filter((_, k) => sentenceOf[k] === s));
+    // The closest previous op that is not a whitespace-only edit.
+    const previous = (i: number): number => {
+        let j = i - 1;
+        while (j >= 0 && kinds[j] === "none" && ops[j].type !== "equal") j--;
+        return j;
+    };
+    ops.forEach((op, i) => {
+        if (op.type === "insert" || op.type === "delete") {
+            if (!NE_WORDS.has(skeletonOf(op.text)) || !negated(sentenceOf[i])) return;
+            kinds[i] = "form";
+            const j = previous(i);
+            const prev = ops[j];
+            if (prev?.type === "replace" && isElision(skeletonOf(prev.old ?? ""), skeletonOf(prev.text)))
+                kinds[j] = "form";
+            return;
+        }
+        if (op.type !== "replace") return;
+        // One side is the "n'", the other the elided pronoun; the full pronoun is the op before.
+        const [a, b] = [skeletonOf(op.old ?? ""), skeletonOf(op.text)];
+        const pronoun = NE_WORDS.has(a) ? b : NE_WORDS.has(b) ? a : null;
+        if (pronoun === null || !negated(sentenceOf[i])) return;
+        const j = previous(i);
+        const prev = ops[j];
+        if ((prev?.type === "insert" || prev?.type === "delete") && isElision(skeletonOf(prev.text), pronoun)) {
+            kinds[i] = "form";
+            kinds[j] = "form";
+        }
+    });
+    return kinds;
+}
+
 export interface Verdict {
     formCount: number;
     contentCount: number;
@@ -57,8 +135,7 @@ export interface Verdict {
 export function verdictFor(ops: DiffOp[], percent: number, reviewThreshold = REVIEW_THRESHOLD): Verdict {
     let formCount = 0;
     let contentCount = 0;
-    for (const op of ops) {
-        const kind = classifyOp(op);
+    for (const kind of classifyOps(ops)) {
         if (kind === "form") formCount++;
         else if (kind === "content") contentCount++;
     }
