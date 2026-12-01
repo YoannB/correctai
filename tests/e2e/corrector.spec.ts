@@ -13,7 +13,7 @@ async function ready(page: Page) {
 const tool = (page: Page) => page.locator("section.corrector");
 const input = (page: Page) => tool(page).getByRole("textbox", { name: "Texte à corriger" });
 const result = (page: Page) => tool(page).getByRole("region", { name: "Texte corrigé" });
-const runButton = (page: Page) => tool(page).getByRole("button", { name: /Lancer la correction|Correction…/ });
+const runButton = (page: Page) => tool(page).getByRole("button", { name: /Lancer la correction|Correction.../ });
 const example = (page: Page, name: string) => tool(page).getByRole("radio", { name });
 
 // Retries until React owns the field: under `next dev` a fill can land before hydration ends.

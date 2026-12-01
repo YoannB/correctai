@@ -85,7 +85,7 @@ export function SeoContent() {
                 ) : null}
                 {VIDEO ? (
                     <>
-                        {" · "}
+                        {" | "}
                         <a href={VIDEO.url} target="_blank" rel="noopener noreferrer">
                             {t("law.linkVideo")}
                         </a>
@@ -105,9 +105,9 @@ export function DataNote() {
             <p className="muted">{t("data.text")}</p>
             <p className="seo-content__links">
                 <Link href="/privacy">{t("links.privacy")}</Link>
-                {" · "}
+                {" | "}
                 <Link href="/cookies">{t("links.cookies")}</Link>
-                {" · "}
+                {" | "}
                 <Link href="/sitemap">{t("links.sitemap")}</Link>
             </p>
         </Section>

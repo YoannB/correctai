@@ -44,7 +44,7 @@
                 "a": "Nein. Der Agent ist darauf beschränkt, nur die Form zu korrigieren. Er bewahrt Zeilenumbrüche, Listen, Emojis, Erwähnungen, Hashtags und URLs und schreibt nicht um, fasst nicht zusammen, übersetzt nicht."
             },
             {
-                "q": "Muss ein korrigierter Text als „KI-generiert“ gekennzeichnet werden?",
+                "q": "Muss ein korrigierter Text als \"KI-generiert\" gekennzeichnet werden?",
                 "a": "In der Regel nein. Die offizielle Zusammenfassung zu Artikel 50 sieht eine Ausnahme vor, wenn das System nur eine unterstützende Funktion für übliche Bearbeitungsaufgaben wie die Grammatikkorrektur erfüllt oder die Eingabedaten bzw. deren Semantik nicht wesentlich verändert. CorrectAI markiert hingegen Sinn-Umformulierungen, bei denen ein Hinweis ratsam wird."
             },
             {
@@ -53,7 +53,7 @@
             },
             {
                 "q": "Sind die Korrekturen unfehlbar?",
-                "a": "Nein. Der Dienst ist kostenlos und stützt sich auf kostenlose Modelle, und genau das ist die Kehrseite: Ein Ergebnis kann Fehler enthalten oder bei einem bereits korrekten Text nichts korrigieren. Starte den Aufruf neu, wenn das Ergebnis unvollständig erscheint, und lies stets gegenz, bevor du veröffentlichst — du bleibst Autor und verantwortlich für den Endtext."
+                "a": "Nein. Der Dienst ist kostenlos und stützt sich auf kostenlose Modelle, und genau das ist die Kehrseite: Ein Ergebnis kann Fehler enthalten oder bei einem bereits korrekten Text nichts korrigieren. Starte den Aufruf neu, wenn das Ergebnis unvollständig erscheint, und lies stets gegenz, bevor du veröffentlichst - du bleibst Autor und verantwortlich für den Endtext."
             }
         ]
     },
@@ -61,7 +61,7 @@
         "tagline": "Starthilfe für fehlerfreie Texte.",
         "rights": "© {year} {site}. Alle Rechte vorbehalten.",
         "builtWith": "Erstellt mit Next.js, Material UI, next-intl und OpenRouter",
-        "poweredBy": "Betrieben mit <next>Next.js</next> · Bereitgestellt auf <netlify>Netlify</netlify>"
+        "poweredBy": "Betrieben mit <next>Next.js</next> | Bereitgestellt auf <netlify>Netlify</netlify>"
     },
     "cookie": {
         "message": "Diese Website verwendet Cookies und Dienste Dritter, die deine Einwilligung erfordern, für die unten genannten Zwecke. Du kannst sie akzeptieren oder ablehnen.",
@@ -92,7 +92,7 @@
         "successPrefix": "KI-Antwort: "
     },
     "common": {
-        "loading": "Laden…",
+        "loading": "Laden...",
         "close": "Schließen",
         "newTab": "(neuer Tab)"
     },
@@ -108,7 +108,7 @@
                 {
                     "heading": "Herausgeber der Website",
                     "body": [
-                        "Diese Website wird von {editorName} herausgegeben, einem Einzelunternehmer, der unter der Geschäftsbezeichnung {tradeName} tätig ist, eingetragen unter der SIREN-Nummer {siren} (APE-Code {apeCode} – Softwareprogrammierung), im nationalen Unternehmensregister registriert, mit Sitz in {address}. Einzelunternehmen ohne Gesellschaftskapital; Tätigkeit erklärt am {declaredDate}.",
+                        "Diese Website wird von {editorName} herausgegeben, einem Einzelunternehmer, der unter der Geschäftsbezeichnung {tradeName} tätig ist, eingetragen unter der SIREN-Nummer {siren} (APE-Code {apeCode} - Softwareprogrammierung), im nationalen Unternehmensregister registriert, mit Sitz in {address}. Einzelunternehmen ohne Gesellschaftskapital; Tätigkeit erklärt am {declaredDate}.",
                         "Verantwortlich für die Veröffentlichung: {publicationDirector}. Kontakt: {contactEmail}."
                     ]
                 },
@@ -155,7 +155,7 @@
                 {
                     "heading": "Verantwortlicher",
                     "body": [
-                        "Verantwortlicher für die Verarbeitung ist {editorName}, Einzelunternehmer, der unter der Geschäftsbezeichnung {tradeName} tätig ist, eingetragen unter der SIREN-Nummer {siren} (APE-Code {apeCode} – Softwareprogrammierung), registriert im nationalen Unternehmensregister, mit Sitz in {address}.",
+                        "Verantwortlicher für die Verarbeitung ist {editorName}, Einzelunternehmer, der unter der Geschäftsbezeichnung {tradeName} tätig ist, eingetragen unter der SIREN-Nummer {siren} (APE-Code {apeCode} - Softwareprogrammierung), registriert im nationalen Unternehmensregister, mit Sitz in {address}.",
                         "Kontakt: {contactEmail}. Für Fragen zum Datenschutz können Sie diese E-Mail-Adresse verwenden."
                     ]
                 },
@@ -302,7 +302,7 @@
                             "when": ["ads", "!gtm"]
                         },
                         {
-                            "text": "Kommentar-Cookies (Disqus): Der Kommentarbereich wird erst nach einem Klick auf „Kommentare anzeigen“ oder Ihrer Zustimmung zu den Kommentaren von Disqus, einem Drittanbieterdienst, geladen; Disqus kann dann eigene Cookies setzen, die in seiner Datenschutzerklärung beschrieben sind (https://disqus.com/privacy-policy/). Eine Ablehnung verhindert nie das Lesen der Inhalte.",
+                            "text": "Kommentar-Cookies (Disqus): Der Kommentarbereich wird erst nach einem Klick auf \"Kommentare anzeigen\" oder Ihrer Zustimmung zu den Kommentaren von Disqus, einem Drittanbieterdienst, geladen; Disqus kann dann eigene Cookies setzen, die in seiner Datenschutzerklärung beschrieben sind (https://disqus.com/privacy-policy/). Eine Ablehnung verhindert nie das Lesen der Inhalte.",
                             "when": ["comments"]
                         }
                     ]
@@ -315,7 +315,7 @@
                             "when": ["consent"]
                         },
                         {
-                            "text": "Bis Sie Ihre Zustimmung erteilen, werden nur strikt erforderliche Cookies gesetzt. Ihre Wahl wird gespeichert und kann jederzeit über den Link „Cookies“ im Footer geändert werden.",
+                            "text": "Bis Sie Ihre Zustimmung erteilen, werden nur strikt erforderliche Cookies gesetzt. Ihre Wahl wird gespeichert und kann jederzeit über den Link \"Cookies\" im Footer geändert werden.",
                             "when": ["consent"]
                         }
                     ]
@@ -337,7 +337,7 @@
                     "heading": "Ihre Entscheidungen",
                     "body": [
                         {
-                            "text": "Sie können nicht essenzielle Cookies jederzeit über das Banner oder die Seite „Cookies“ akzeptieren oder ablehnen.",
+                            "text": "Sie können nicht essenzielle Cookies jederzeit über das Banner oder die Seite \"Cookies\" akzeptieren oder ablehnen.",
                             "when": ["consent"]
                         },
                         "Sie können Ihren Browser auch so konfigurieren, dass Cookies blockiert oder gelöscht werden; einige Funktionen der Website funktionieren dann möglicherweise nicht korrekt."
@@ -388,14 +388,14 @@
         "reset": "Zurücksetzen",
         "resetTip": "Beide Felder leeren, um eigenen Text einzugeben",
         "languageAria": "Erkannte Sprache: {name}",
-        "lockedTip": "Gesperrt — klicke auf „Zurücksetzen“ oder ein Beispiel zum Bearbeiten",
+        "lockedTip": "Gesperrt - klicke auf \"Zurücksetzen\" oder ein Beispiel zum Bearbeiten",
         "limit": "Limit: {max} Zeichen",
-        "inputPlaceholder": "Text zum Korrigieren eingeben oder einfügen…",
+        "inputPlaceholder": "Text zum Korrigieren eingeben oder einfügen...",
         "outputPlaceholder": "Der korrigierte Text erscheint hier, Änderungen hervorgehoben.",
         "modified": "Geändert",
         "modifiedTip": "Du hast den Text seit dem letzten Ergebnis bearbeitet: die angezeigte Korrektur ist veraltet. Starte neu, um sie zu aktualisieren.",
         "run": "Korrektur starten",
-        "running": "Korrektur…",
+        "running": "Korrektur...",
         "notice": {
             "wait": "Mögliche Wartezeit: einige Sekunden bis 30 s (kostenlose LLM-Warteschlange).",
             "thirdParty": "LLM-Aufruf über {provider} (kostenloses Modell). KI = Drittanbieter, auch wenn kostenlos.",
@@ -426,15 +426,15 @@
                 "message": "Viele Rechtschreibfehler korrigiert."
             }
         },
-        "counts": "{form, plural, =0 {0 Formkorrekturen} one {# Formkorrektur} other {# Formkorrekturen}} · {content, plural, =0 {0 Umformulierungen} one {# Umformulierung} other {# Umformulierungen}}",
+        "counts": "{form, plural, =0 {0 Formkorrekturen} one {# Formkorrektur} other {# Formkorrekturen}} | {content, plural, =0 {0 Umformulierungen} one {# Umformulierung} other {# Umformulierungen}}",
         "badge": {
             "ready": "Bereit zu posten",
-            "review": "Bereit zu posten · prüfen",
-            "tag": "„KI“-Kennzeichnung nötig"
+            "review": "Bereit zu posten | prüfen",
+            "tag": "\"KI\"-Kennzeichnung nötig"
         },
         "explain": {
-            "tag": "Umformulierung erkannt: Sinn oder Ton verändert. Gemäß Art. 50 der Verordnung (EU) 2024/1689 beim Veröffentlichen einen Hinweis „von KI geändert/erzeugt“ hinzufügen.",
-            "review": "Nur Formkorrekturen (Rechtschreibung, Grammatik, Zeichensetzung): Der Autor bleibt Mensch, kein KI-Hinweis erforderlich (Erwägungsgrund 133). Aber das Tool hat viel verändert — gegenlesen, ob der Sinn noch deiner ist."
+            "tag": "Umformulierung erkannt: Sinn oder Ton verändert. Gemäß Art. 50 der Verordnung (EU) 2024/1689 beim Veröffentlichen einen Hinweis \"von KI geändert/erzeugt\" hinzufügen.",
+            "review": "Nur Formkorrekturen (Rechtschreibung, Grammatik, Zeichensetzung): Der Autor bleibt Mensch, kein KI-Hinweis erforderlich (Erwägungsgrund 133). Aber das Tool hat viel verändert - gegenlesen, ob der Sinn noch deiner ist."
         },
         "tip": {
             "tag": "Wesentliche Umformulierung: KI-Hinweis beim Veröffentlichen erforderlich.",
@@ -442,7 +442,7 @@
         },
         "confirm": {
             "title": "Eingegebenen Text ersetzen?",
-            "body": "Du lädst gleich das Beispiel „{label}“ und verlierst deinen eingegebenen Text. Das ist sofort und nicht rückgängig machbar. Fortfahren?",
+            "body": "Du lädst gleich das Beispiel \"{label}\" und verlierst deinen eingegebenen Text. Das ist sofort und nicht rückgängig machbar. Fortfahren?",
             "cancel": "Abbrechen",
             "confirm": "Beispiel laden"
         },
@@ -459,7 +459,7 @@
     "toolHero": {
         "titleLead": "Ein treffenderer Text,",
         "titleAccent": "in Sekunden",
-        "subtitle": "Korrigiere Rechtschreib- und Grammatikfehler mit <ai>KI</ai> – und behalte deinen Stil.",
+        "subtitle": "Korrigiere Rechtschreib- und Grammatikfehler mit <ai>KI</ai> - und behalte deinen Stil.",
         "tagline": "Einfach, schnell und ohne Kompromisse bei deiner Ausdrucksweise."
     },
     "seoContent": {
@@ -485,7 +485,7 @@
             "intro": "Nicht abschließende Zusammenfassung der offiziellen Seite zu den Transparenzvorschriften des Artikels 50 der Verordnung (EU) 2024/1689.",
             "bullets": [
                 "Seit dem 2. August 2026 verlangt Artikel 50 Transparenzpflichten in vier Fällen: direkte Interaktion mit einer KI, synthetische Inhalte, Emotionserkennung oder biometrische Klassifizierung, Deepfakes und Texte von öffentlichem Interesse.",
-                "Bei generierten Inhalten müssen Anbieter die Ausgaben maschinenlesbar kennzeichnen und ihre Identifikation als künstlich erzeugt oder manipuliert ermöglichen; eine „AI-Omnibus“-Frist läuft bis zum 2. Dezember 2026 für diese Kennzeichnung.",
+                "Bei generierten Inhalten müssen Anbieter die Ausgaben maschinenlesbar kennzeichnen und ihre Identifikation als künstlich erzeugt oder manipuliert ermöglichen; eine \"AI-Omnibus\"-Frist läuft bis zum 2. Dezember 2026 für diese Kennzeichnung.",
                 "Zentrale Ausnahme für CorrectAI: Die Pflicht gilt nicht, wenn das System nur eine unterstützende Funktion für übliche Bearbeitungsaufgaben wie die Grammatikkorrektur erfüllt oder die Eingabedaten bzw. deren Semantik nicht wesentlich verändert.",
                 "Die Information muss klar und unterscheidbar sein, spätestens zum Zeitpunkt der ersten Interaktion oder Exposition."
             ],
@@ -516,7 +516,7 @@
     },
     "meta": {
         "home": {
-            "title": "CorrectAI – KI-Rechtschreib- und Grammatikprüfung",
+            "title": "CorrectAI - KI-Rechtschreib- und Grammatikprüfung",
             "description": "Korrigiere Rechtschreibung, Grammatik und Zeichensetzung mit KI, ohne deinen Stil zu verändern. Einfach, schnell und deiner Stimme treu."
         }
     },
@@ -531,6 +531,6 @@
         "policy": "Datenschutzerklärung von Disqus",
         "show": "Kommentare anzeigen",
         "always": "Kommentare immer anzeigen",
-        "loading": "Kommentare werden geladen…"
+        "loading": "Kommentare werden geladen..."
     }
 }

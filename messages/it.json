@@ -61,7 +61,7 @@
         "tagline": "Un aiuto per testi senza errori.",
         "rights": "© {year} {site}. Tutti i diritti riservati.",
         "builtWith": "Creato con Next.js, Material UI, next-intl e OpenRouter",
-        "poweredBy": "Realizzato con <next>Next.js</next> · Distribuito su <netlify>Netlify</netlify>"
+        "poweredBy": "Realizzato con <next>Next.js</next> | Distribuito su <netlify>Netlify</netlify>"
     },
     "cookie": {
         "message": "Questo sito utilizza cookie e servizi di terze parti che richiedono il tuo consenso, per le finalità indicate di seguito. Puoi accettarli o rifiutarli.",
@@ -92,7 +92,7 @@
         "successPrefix": "Risposta dell'IA: "
     },
     "common": {
-        "loading": "Caricamento…",
+        "loading": "Caricamento...",
         "close": "Chiudi",
         "newTab": "(nuova scheda)"
     },
@@ -108,7 +108,7 @@
                 {
                     "heading": "Editore del sito",
                     "body": [
-                        "Il presente sito web è edito da {editorName}, imprenditore individuale che opera sotto l'insegna {tradeName}, registrato con il numero SIREN {siren} (codice APE {apeCode} – Programmazione informatica), iscritto al registro nazionale delle imprese, con sede legale situata {addressKind, select, city {a {address}} other {in {address}}}. Impresa individuale senza capitale sociale; attività dichiarata il {declaredDate}.",
+                        "Il presente sito web è edito da {editorName}, imprenditore individuale che opera sotto l'insegna {tradeName}, registrato con il numero SIREN {siren} (codice APE {apeCode} - Programmazione informatica), iscritto al registro nazionale delle imprese, con sede legale situata {addressKind, select, city {a {address}} other {in {address}}}. Impresa individuale senza capitale sociale; attività dichiarata il {declaredDate}.",
                         "Direttore della pubblicazione: {publicationDirector}. Contatto: {contactEmail}."
                     ]
                 },
@@ -155,7 +155,7 @@
                 {
                     "heading": "Titolare del trattamento",
                     "body": [
-                        "Il titolare del trattamento è {editorName}, imprenditore individuale che opera sotto l'insegna {tradeName}, registrato con il numero SIREN {siren} (codice APE {apeCode} – Programmazione informatica), iscritto al registro nazionale delle imprese, con sede legale situata {addressKind, select, city {a {address}} other {in {address}}}.",
+                        "Il titolare del trattamento è {editorName}, imprenditore individuale che opera sotto l'insegna {tradeName}, registrato con il numero SIREN {siren} (codice APE {apeCode} - Programmazione informatica), iscritto al registro nazionale delle imprese, con sede legale situata {addressKind, select, city {a {address}} other {in {address}}}.",
                         "Contatto: {contactEmail}. Per qualsiasi questione relativa alla protezione dei dati, puoi utilizzare questo indirizzo e-mail."
                     ]
                 },
@@ -315,7 +315,7 @@
                             "when": ["consent"]
                         },
                         {
-                            "text": "Finché non presti il tuo accordo, vengono depositati solo i cookie strettamente necessari. La tua scelta è ricordata e può essere modificata in qualsiasi momento tramite il link “Cookie” nel footer.",
+                            "text": "Finché non presti il tuo accordo, vengono depositati solo i cookie strettamente necessari. La tua scelta è ricordata e può essere modificata in qualsiasi momento tramite il link \"Cookie\" nel footer.",
                             "when": ["consent"]
                         }
                     ]
@@ -337,7 +337,7 @@
                     "heading": "Le tue scelte",
                     "body": [
                         {
-                            "text": "Puoi accettare o rifiutare i cookie non essenziali in qualsiasi momento tramite il banner o la pagina “Cookie”.",
+                            "text": "Puoi accettare o rifiutare i cookie non essenziali in qualsiasi momento tramite il banner o la pagina \"Cookie\".",
                             "when": ["consent"]
                         },
                         "Puoi anche configurare il tuo browser per bloccare o eliminare i cookie; alcune funzionalità del sito potrebbero quindi non funzionare correttamente."
@@ -388,14 +388,14 @@
         "reset": "Reimposta",
         "resetTip": "Svuota entrambe le aree per scrivere il tuo testo",
         "languageAria": "Lingua rilevata: {name}",
-        "lockedTip": "Bloccato — clicca su «Reimposta» o su un esempio per modificare",
+        "lockedTip": "Bloccato - clicca su «Reimposta» o su un esempio per modificare",
         "limit": "Limite: {max} caratteri",
-        "inputPlaceholder": "Scrivi o incolla il testo da correggere…",
+        "inputPlaceholder": "Scrivi o incolla il testo da correggere...",
         "outputPlaceholder": "Il testo corretto apparirà qui, con le modifiche evidenziate.",
         "modified": "Modificato",
         "modifiedTip": "Hai modificato il testo dall'ultimo risultato: la correzione mostrata è obsoleta. Rilancia per aggiornarla.",
         "run": "Avvia correzione",
-        "running": "Correzione…",
+        "running": "Correzione...",
         "notice": {
             "wait": "Attesa possibile: da pochi secondi a 30 s (coda LLM gratuita).",
             "thirdParty": "Chiamata a un LLM tramite {provider} (modello gratuito). L'IA è terza, anche se gratuita.",
@@ -426,15 +426,15 @@
                 "message": "Molti errori di ortografia corretti."
             }
         },
-        "counts": "{form, plural, =0 {0 correzioni di forma} one {# correzione di forma} other {# correzioni di forma}} · {content, plural, =0 {0 riformulazioni} one {# riformulazione} other {# riformulazioni}}",
+        "counts": "{form, plural, =0 {0 correzioni di forma} one {# correzione di forma} other {# correzioni di forma}} | {content, plural, =0 {0 riformulazioni} one {# riformulazione} other {# riformulazioni}}",
         "badge": {
             "ready": "Pronto da pubblicare",
-            "review": "Pronto da pubblicare · rileggere",
+            "review": "Pronto da pubblicare | rileggere",
             "tag": "Tag «IA» richiesto"
         },
         "explain": {
             "tag": "Riformulazione rilevata: senso o voce alterati. Ai sensi dell'art. 50 del Regolamento (UE) 2024/1689, aggiungi una nota «modificato/generato da IA» alla pubblicazione.",
-            "review": "Solo correzioni di forma (ortografia, grammatica, punteggiatura): l'autore resta umano, nessuna nota IA richiesta (considerando 133). Ma lo strumento ha toccato molto — rileggi per confermare che il senso sia ancora tuo."
+            "review": "Solo correzioni di forma (ortografia, grammatica, punteggiatura): l'autore resta umano, nessuna nota IA richiesta (considerando 133). Ma lo strumento ha toccato molto - rileggi per confermare che il senso sia ancora tuo."
         },
         "tip": {
             "tag": "Riformulazione sostanziale: nota IA obbligatoria alla pubblicazione.",
@@ -516,7 +516,7 @@
     },
     "meta": {
         "home": {
-            "title": "CorrectAI – Correttore ortografico e grammaticale con IA",
+            "title": "CorrectAI - Correttore ortografico e grammaticale con IA",
             "description": "Correggi ortografia, grammatica e punteggiatura con l'IA senza snaturare il tuo stile. Semplice, veloce e fedele alla tua voce."
         }
     },
@@ -531,6 +531,6 @@
         "policy": "Informativa sulla privacy di Disqus",
         "show": "Mostra i commenti",
         "always": "Mostra sempre i commenti",
-        "loading": "Caricamento dei commenti…"
+        "loading": "Caricamento dei commenti..."
     }
 }
