@@ -10,8 +10,8 @@ reply must raise the `empty` error toast, not an empty success toast. While a ca
 `aiPending` disables the button, blocks edits, and prevents re-clicks. The whole orchestration
 (pending guard, quota, increment, success/error toasts) lives in ONE hook,
 `hooks/use-ai-call.ts`, reused by every AI button — never duplicate it per component. The
-SERVER decides what a call costs (see the _Rate limit_ heading): every answer of `/api/run` and
-`/api/hello` carries `quota: { remaining }` when the server quota is enforced, and the hook
+SERVER decides what a call costs (see the _Rate limit_ heading): every answer of `/api/run`
+carries `quota: { remaining }` when the server quota is enforced, and the hook
 ALIGNS the browser counter on it (`syncUsage`), on success and on error alike. Without that
 field (fail-open, old server) the local fallback applies: `increment()` runs AFTER the `await`,
 after the `if (!reply)` guard and after `onSuccess` accepted the reply, so a thrown HTTP error
@@ -150,8 +150,8 @@ outputFields: corrected, notes # optional, json only: each must be a NON-EMPTY s
   broken outer one: list the fields the app needs.
 - Skills: `metadata.outputs` stays descriptive; the contract is agents-only for now.
 
-`capabilities/agents/json-demo.md` is the reference example (and the agent the server-contract
-E2E uses); a derived site deletes it with the rest of the demo.
+`capabilities/agents/correct.md` (CorrectAI's proofreader: `output: json`, `outputFields: corrected`)
+is the agent the server-contract E2E (`tests/e2e/api-run-output.spec.ts`) uses.
 
 ## Skill contract — `capabilities/skills/<id>/SKILL.md` (+ resource files/subdirs)
 
@@ -341,7 +341,7 @@ Local runs and CI cannot prove the quota on Netlify Blobs. After each deploy tha
 2. Make ONE call that gets an unusable reply (an agent with `output: json` and a prompt that
    makes the model answer prose, or a free model that breaks the format): the `unusable` toast
    shows and the badge does NOT move.
-3. In the browser dev tools, the last `/api/run` (or `/api/hello`) response has
+3. In the browser dev tools, the last `/api/run` response has
    `quota.remaining`: the badge equals `limit - remaining`. In the function logs, the unusable
    call shows `[ai:<tag>] unusable output (...)` and no `[ai:quota] refund lost`.
 

@@ -24,7 +24,6 @@ import { useAiCall, type AiCallCtx } from "@/hooks/use-ai-call";
 import { useDirtyGuard } from "@/hooks/use-dirty-guard";
 import { useElapsedSeconds } from "@/hooks/use-elapsed";
 import { useAiPendingSince, useStore } from "@/hooks/use-store";
-import { correctionFromReply } from "@/lib/correct/verdict";
 import { detectLanguage } from "@/lib/text/detect-language";
 import { diffWords } from "@/lib/text/diff";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
@@ -75,11 +74,10 @@ export function Corrector() {
 
     const onSuccess = useCallback(
         (reply: string) => {
-            // Free models may skip the JSON envelope (plain text = the correction) or break it.
-            // A reply that still looks like the envelope is never shown: returning false makes
-            // useAiCall show the error toast and consume no credit; the previous result stays.
-            const corrected = correctionFromReply(reply);
-            if (corrected === null) return false;
+            // The agent declares an output contract (`output: json`, `outputFields: corrected`):
+            // the server only answers 200 with canonical JSON holding a non-empty `corrected`, and
+            // refunds any broken reply (`unusable`). No application-level rejection is left here.
+            const { corrected } = JSON.parse(reply) as { corrected: string };
             const source = sentRef.current;
             setResult({ source, corrected });
             setFreshKey((k) => k + 1);

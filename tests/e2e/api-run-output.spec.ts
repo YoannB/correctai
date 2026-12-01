@@ -3,7 +3,7 @@ import { MOCK_OPENROUTER_PORT, MOCK_PREFIX } from "./support/mock-openrouter";
 
 // SERVER CONTRACT of the agent output contract (docs/ai-capabilities.md → Output contract):
 // the FAKE OpenRouter returns the reply each spec chooses, the real route handles it. The
-// `json-demo` agent declares `output: json` + `outputFields: summary`.
+// CorrectAI `correct` agent declares `output: json` + `outputFields: corrected`.
 //
 // Quota: under `next dev` the in-memory store enforces the server quota, so every answer
 // carries `quota.remaining` and the refund is checked here. In CI (`next start`, fail-open,
@@ -24,7 +24,7 @@ async function runWithReply(request: APIRequestContext, ip: string, id: string, 
     const response = await request.post("/api/run", {
         headers: { "x-forwarded-for": ip },
         data: {
-            agentId: "json-demo",
+            agentId: "correct",
             prompt: `${MOCK_PREFIX}${JSON.stringify({ id, reply })}`,
             inputs: { locale: "en" },
         },
@@ -42,30 +42,35 @@ test.describe("POST /api/run — agent output contract (fake OpenRouter)", () =>
     test.skip(LIMIT <= 0, "AI daily limit is 0: every call is denied before the model");
 
     test("broken JSON → 502 unusable", async ({ request }) => {
-        const r = await runWithReply(request, uniqueId("broken"), uniqueId("broken-call"), '{"summary": "cut');
+        const r = await runWithReply(request, uniqueId("broken"), uniqueId("broken-call"), '{"corrected": "cut');
         expect(r.status).toBe(502);
         expect(r.body).toMatchObject({ error: { code: "unusable" } });
         expect(r.body.text).toBeUndefined();
     });
 
     test("required field empty → 502 unusable", async ({ request }) => {
-        const r = await runWithReply(request, uniqueId("empty-field"), uniqueId("empty-field-call"), '{"summary":" "}');
+        const r = await runWithReply(
+            request,
+            uniqueId("empty-field"),
+            uniqueId("empty-field-call"),
+            '{"corrected":" "}',
+        );
         expect(r.status).toBe(502);
         expect(r.body).toMatchObject({ error: { code: "unusable" } });
     });
 
     test("JSON wrapped in a fence and prose → 200 with canonical JSON", async ({ request }) => {
-        const reply = 'Here you go:\n```json\n{ "summary": "All good." }\n```\nAnything else?';
+        const reply = 'Here you go:\n```json\n{ "corrected": "All good." }\n```\nAnything else?';
         const r = await runWithReply(request, uniqueId("fenced"), uniqueId("fenced-call"), reply);
         expect(r.status).toBe(200);
-        expect(r.body.text).toBe('{"summary":"All good."}');
+        expect(r.body.text).toBe('{"corrected":"All good."}');
     });
 
     test("an unusable reply is refunded: only the usable one is counted", async ({ request }) => {
         const ip = uniqueId("refund");
         const first = await runWithReply(request, ip, uniqueId("refund-1"), "not json at all");
         const second = await runWithReply(request, ip, uniqueId("refund-2"), "[1, 2]");
-        const ok = await runWithReply(request, ip, uniqueId("refund-3"), '{"summary":"Fine."}');
+        const ok = await runWithReply(request, ip, uniqueId("refund-3"), '{"corrected":"Fine."}');
 
         expect(first.status).toBe(502);
         expect(second.status).toBe(502);

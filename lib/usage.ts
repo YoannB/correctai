@@ -22,7 +22,7 @@ export function canCall(usage: UsageState, limit: number): boolean {
     return limit > 0 && remaining(usage, limit) > 0;
 }
 
-// SERVER-ALIGNED COUNTER. /api/run and /api/hello send `quota.remaining` (credits left today on
+// SERVER-ALIGNED COUNTER. /api/run sends `quota.remaining` (credits left today on
 // the server) whenever the server quota is enforced. The browser counter is only a display
 // convenience: when the server speaks, it wins. Tolerant: anything but a non-negative integer
 // is ignored (undefined), and the caller falls back to its own increment.

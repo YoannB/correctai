@@ -26,7 +26,7 @@ Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Material UI 9 de
 OpenRouter via le Vercel AI SDK · Vitest, Playwright, Storybook 10 · Netlify.
 
 **Version : CorrectAI 1.2.4, moteur issu du boilerplate [Axons](https://github.com/YoannB/axons)
-[v0.17.0](https://github.com/YoannB/axons/tree/v0.17.0).**
+[v0.19.0](https://github.com/YoannB/axons/tree/v0.19.0).**
 
 `AGENTS.md` et `docs/` décrivent le moteur (en anglais) pour les agents de code.
 
@@ -73,15 +73,15 @@ Le nom du site (`SITE_NAME`) et l'URL du dépôt sont déclarés une seule fois 
 
 ## Où vit le code propre à CorrectAI
 
-| Emplacement                                                                            | Contenu                                                                  |
-| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| [`components/home/Home.tsx`](components/home/Home.tsx)                                 | Corps de la page d'accueil : l'outil et ses blocs SEO.                   |
-| `components/home/Corrector.tsx`, `CorrectorScore.tsx`                                  | Éditeurs, exemples, diff, score et verdict.                              |
-| `components/home/ToolHero.tsx`, `ToolFeatures.tsx`, `SeoContent.tsx`                   | Accroche, points forts, contenu SEO (dont la section AI Act).            |
-| [`lib/correct/verdict.ts`](lib/correct/verdict.ts)                                     | Classement forme/fond des modifications, verdict, lecture de la réponse. |
-| [`constants/corrector.ts`](constants/corrector.ts)                                     | Limite de caractères, exemples, exemple par défaut, id de l'agent.       |
-| [`capabilities/agents/correct.md`](capabilities/agents/correct.md)                     | Prompt et réglages de l'agent de correction.                             |
-| `messages/*.json` (`corrector`, `toolHero`, `seoContent`, `toolFeatures`, `meta.home`) | Textes de l'outil dans les six langues.                                  |
+| Emplacement                                                                            | Contenu                                                                          |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| [`components/home/Home.tsx`](components/home/Home.tsx)                                 | Corps de la page d'accueil : l'outil et ses blocs SEO.                           |
+| `components/home/Corrector.tsx`, `CorrectorScore.tsx`                                  | Éditeurs, exemples, diff, score et verdict.                                      |
+| `components/home/ToolHero.tsx`, `ToolFeatures.tsx`, `SeoContent.tsx`                   | Accroche, points forts, contenu SEO (dont la section AI Act).                    |
+| [`lib/correct/verdict.ts`](lib/correct/verdict.ts)                                     | Classement forme/fond des modifications (dont le « ne » de négation) et verdict. |
+| [`constants/corrector.ts`](constants/corrector.ts)                                     | Limite de caractères, exemples, exemple par défaut, id de l'agent.               |
+| [`capabilities/agents/correct.md`](capabilities/agents/correct.md)                     | Prompt et réglages de l'agent de correction.                                     |
+| `messages/*.json` (`corrector`, `toolHero`, `seoContent`, `toolFeatures`, `meta.home`) | Textes de l'outil dans les six langues.                                          |
 
 Identité du site : [`constants/site.ts`](constants/site.ts) (nom, titres, options d'en-tête, ressources SEO),
 [`components/ui/Logo.tsx`](components/ui/Logo.tsx), [`app/icon.svg`](app/icon.svg),

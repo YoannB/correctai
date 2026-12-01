@@ -24,7 +24,8 @@ async function typeText(page: Page, text: string) {
     }).toPass();
 }
 
-const reply = (corrected: string) => ({ text: JSON.stringify({ language: "fr", corrected }) });
+// What /api/run answers for the `correct` agent: canonical JSON holding the declared field.
+const reply = (corrected: string) => ({ text: JSON.stringify({ corrected }) });
 
 test.describe("Corrector — examples, guard, stale result", () => {
     test("arrives on the default example with its stored correction (no AI call)", async ({ page }) => {
@@ -105,39 +106,36 @@ test.describe("Corrector — AI call (client boundary)", () => {
         await expect(tool(page).locator(".corrector__result--fresh")).toHaveCount(1);
     });
 
-    test("a reply outside the JSON envelope is used as the correction", async ({ page }) => {
-        await mockRun(page, { body: { text: "Bonjour à tous." } });
-        await ready(page);
-        await typeText(page, "Bonjour a tous.");
-        await runButton(page).click();
-        await expect(result(page)).toContainText("Bonjour à tous.");
-    });
-
-    test("a broken JSON envelope is repaired: emoji decoded, credit consumed", async ({ page }) => {
-        // Escaped surrogate pair + trailing text with braces: JSON.parse fails on the whole reply.
-        await mockRun(page, {
-            body: { text: '{"language":"fr","corrected":"Bravo à tous \\ud83d\\udc4f"} (note : {fin})' },
-        });
-        await ready(page);
-        await typeText(page, "Bravo a tous 👏");
-        await runButton(page).click();
-        await expect(result(page).locator("mark.diff--replace")).toHaveText("à");
-        await expect(result(page)).toContainText("Bravo à tous 👏");
-        await expect(result(page)).not.toContainText("corrected");
-        expect(await usageCount(page)).toBe(1);
-    });
-
-    test("an unusable JSON envelope is never shown: error toast, credit not consumed", async ({ page }) => {
-        // Truncated reply: no complete "corrected" string can be recovered.
-        await mockRun(page, { body: { text: '{"language":"fr","corrected":"Très beau partage ! Cela me rappelle' } });
+    // Broken model replies are the SERVER's job now (output contract of capabilities/agents/correct.md,
+    // covered by api-run-output.spec.ts): the browser only sees 200 + canonical JSON or 502 unusable.
+    test("an unusable reply (502 unusable): dedicated toast, nothing shown, credit not consumed", async ({ page }) => {
+        await mockRun(page, { status: 502, body: { error: { code: "unusable", message: "unusable" } } });
         await ready(page);
         await typeText(page, "Tres beau partage ! Cela me rappel un projet.");
         await runButton(page).click();
-        await expect(firstToast(page)).toContainText("La génération IA a échoué");
+        await expect(firstToast(page)).toContainText("La réponse de l'IA est inutilisable");
         await expect(runButton(page)).toBeEnabled();
-        await expect(result(page)).not.toContainText("corrected");
         await expect(result(page)).toContainText("Le texte corrigé apparaîtra ici");
         expect(await usageCount(page)).toBeNull();
+    });
+
+    test("the counter follows the server: quota.remaining wins over the local count", async ({ page }) => {
+        // The server says 1 credit left (2 used today, e.g. from another tab): the badge shows 2, not 1.
+        await mockRun(page, { body: { ...reply("Un texte à corriger."), quota: { remaining: 1 } } });
+        await ready(page);
+        await typeText(page, "Un texte a corriger.");
+        await runButton(page).click();
+        await expect(result(page).locator("mark.diff--replace")).toHaveText("à");
+        expect(await usageCount(page)).toBe(2);
+        // And on an error carrying the quota (here exhausted), the badge is aligned too.
+        await mockRun(page, {
+            status: 429,
+            body: { error: { code: "rate", message: "quota" }, quota: { remaining: 0 } },
+        });
+        await typeText(page, "Un autre texte a corriger.");
+        await runButton(page).click();
+        await expect(firstToast(page)).toBeVisible();
+        expect(await usageCount(page)).toBe(3);
     });
 
     for (const [name, mock] of [
