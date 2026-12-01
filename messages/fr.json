@@ -17,7 +17,7 @@
     },
     "showcase": {
         "bcHome": "Accueil",
-        "copyLabel": "Copier dans le presse‑papier",
+        "copyLabel": "Copier dans le presse-papier",
         "copyCopied": "Copié !",
         "langLabel": "Sélecteur de langue",
         "resetDone": "Limiteur réinitialisé.",
@@ -53,7 +53,7 @@
             },
             {
                 "q": "Les corrections sont-elles infaillibles ?",
-                "a": "Non. Le service est gratuit et s'appuie sur des modèles gratuits, ce qui est justement le revers de la médaille : un résultat peut comporter des erreurs, ou n'avoir rien corrigé sur un texte déjà juste. Relancez l'appel si le résultat vous semble incomplet, et relisez toujours avant de publier — vous restez l'auteur et le responsable du texte final."
+                "a": "Non. Le service est gratuit et s'appuie sur des modèles gratuits, ce qui est justement le revers de la médaille : un résultat peut comporter des erreurs, ou n'avoir rien corrigé sur un texte déjà juste. Relancez l'appel si le résultat vous semble incomplet, et relisez toujours avant de publier - vous restez l'auteur et le responsable du texte final."
             }
         ]
     },
@@ -61,7 +61,7 @@
         "tagline": "Un coup de pouce pour des textes sans faute.",
         "rights": "© {year} {site}. Tous droits réservés.",
         "builtWith": "Construit avec Next.js, Material UI, next-intl et OpenRouter",
-        "poweredBy": "Propulsé par <next>Next.js</next> · Déployé sur <netlify>Netlify</netlify>"
+        "poweredBy": "Propulsé par <next>Next.js</next> | Déployé sur <netlify>Netlify</netlify>"
     },
     "cookie": {
         "message": "Ce site utilise des cookies et des services tiers soumis à votre consentement, pour les finalités ci-dessous. Vous pouvez les accepter ou les refuser.",
@@ -89,10 +89,11 @@
         "invalid": "Requête invalide.",
         "generic": "La génération IA a échoué. Réessayez.",
         "empty": "L'IA n'a renvoyé aucun texte. Merci de réessayer.",
+        "unusable": "La réponse de l'IA est inutilisable. Réessayez, cet essai n'a pas été décompté.",
         "successPrefix": "Réponse de l'IA : "
     },
     "common": {
-        "loading": "Chargement…",
+        "loading": "Chargement...",
         "close": "Fermer",
         "newTab": "(nouvel onglet)"
     },
@@ -108,7 +109,7 @@
                 {
                     "heading": "Éditeur du site",
                     "body": [
-                        "Le présent site est édité par {editorName}, entrepreneur individuel exerçant sous l'enseigne {tradeName}, immatriculé sous le numéro SIREN {siren} (code APE {apeCode} – Programmation informatique), inscrit au registre national des entreprises, dont le siège est situé {addressKind, select, city {à {address}} other {{address}}}. Entreprise individuelle sans capital social ; activité déclarée le {declaredDate}.",
+                        "Le présent site est édité par {editorName}, entrepreneur individuel exerçant sous l'enseigne {tradeName}, immatriculé sous le numéro SIREN {siren} (code APE {apeCode} - Programmation informatique), inscrit au registre national des entreprises, dont le siège est situé {addressKind, select, city {à {address}} other {{address}}}. Entreprise individuelle sans capital social ; activité déclarée le {declaredDate}.",
                         "Directeur de la publication : {publicationDirector}. Contact : {contactEmail}."
                     ]
                 },
@@ -155,7 +156,7 @@
                 {
                     "heading": "Responsable de traitement",
                     "body": [
-                        "Le responsable du traitement est {editorName}, entrepreneur individuel exerçant sous l'enseigne {tradeName}, immatriculé sous le numéro SIREN {siren} (code APE {apeCode} – Programmation informatique), inscrit au registre national des entreprises, dont le siège est situé {addressKind, select, city {à {address}} other {{address}}}.",
+                        "Le responsable du traitement est {editorName}, entrepreneur individuel exerçant sous l'enseigne {tradeName}, immatriculé sous le numéro SIREN {siren} (code APE {apeCode} - Programmation informatique), inscrit au registre national des entreprises, dont le siège est situé {addressKind, select, city {à {address}} other {{address}}}.",
                         "Contact : {contactEmail}. Pour toute question relative à la protection des données, vous pouvez utiliser cette adresse e-mail."
                     ]
                 },
@@ -388,14 +389,14 @@
         "reset": "Réinitialiser",
         "resetTip": "Vider les deux zones pour taper votre propre texte",
         "languageAria": "Langue détectée : {name}",
-        "lockedTip": "Verrouillé — cliquez sur « Réinitialiser » ou sur un exemple pour éditer",
+        "lockedTip": "Verrouillé - cliquez sur « Réinitialiser » ou sur un exemple pour éditer",
         "limit": "Limite : {max} caractères",
-        "inputPlaceholder": "Tapez ou collez votre texte à corriger…",
+        "inputPlaceholder": "Tapez ou collez votre texte à corriger...",
         "outputPlaceholder": "Le texte corrigé apparaîtra ici, avec les modifications en surbrillance.",
         "modified": "Modifié",
         "modifiedTip": "Vous avez modifié le texte depuis le dernier résultat : la correction affichée n'est plus à jour. Relancez l'opération pour l'actualiser.",
         "run": "Lancer la correction",
-        "running": "Correction…",
+        "running": "Correction...",
         "notice": {
             "wait": "Temps d'attente possible : quelques secondes à 30 s (file LLM gratuite).",
             "thirdParty": "Appel à un LLM via {provider} (modèle gratuit). IA = tiers, même gratuite.",
@@ -426,15 +427,15 @@
                 "message": "Beaucoup de fautes de forme corrigées."
             }
         },
-        "counts": "{form, plural, =0 {0 corrections de forme} one {# correction de forme} other {# corrections de forme}} · {content, plural, =0 {0 reformulations} one {# reformulation} other {# reformulations}}",
+        "counts": "{form, plural, =0 {0 corrections de forme} one {# correction de forme} other {# corrections de forme}} | {content, plural, =0 {0 reformulations} one {# reformulation} other {# reformulations}}",
         "badge": {
             "ready": "Prêt à poster",
-            "review": "Prêt à poster · à relire",
+            "review": "Prêt à poster | à relire",
             "tag": "Tag « IA » requis"
         },
         "explain": {
             "tag": "Reformulation détectée : le sens ou la voix a été altéré. Au sens de l'art. 50 du Règlement (UE) 2024/1689, ajoutez une mention « modifié/généré par IA » à la publication.",
-            "review": "Corrections de forme uniquement (orthographe, grammaire, ponctuation) : l'auteur reste humain, aucune mention IA n'est requise (considérant 133). Mais l'outil a beaucoup touché — relisez pour vérifier que le sens vous appartient toujours."
+            "review": "Corrections de forme uniquement (orthographe, grammaire, ponctuation) : l'auteur reste humain, aucune mention IA n'est requise (considérant 133). Mais l'outil a beaucoup touché - relisez pour vérifier que le sens vous appartient toujours."
         },
         "tip": {
             "tag": "Reformulation substantielle : mention IA requise à la publication.",
@@ -516,7 +517,7 @@
     },
     "meta": {
         "home": {
-            "title": "CorrectAI – Correction orthographique & grammaticale par IA",
+            "title": "CorrectAI - Correction orthographique & grammaticale par IA",
             "description": "Corrigez orthographe, grammaire et ponctuation grâce à l'IA, sans dénaturer votre style. Simple, rapide, respectueux de votre voix."
         }
     },
@@ -531,6 +532,6 @@
         "policy": "Politique de confidentialité de Disqus",
         "show": "Afficher les commentaires",
         "always": "Toujours afficher les commentaires",
-        "loading": "Chargement des commentaires…"
+        "loading": "Chargement des commentaires..."
     }
 }

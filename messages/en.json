@@ -44,7 +44,7 @@
                 "a": "No. The agent is constrained to correct only the form. It preserves line breaks, lists, emojis, mentions, hashtags and URLs, and does not rephrase, summarize or translate."
             },
             {
-                "q": "Must a corrected text be labelled “AI-generated”?",
+                "q": "Must a corrected text be labelled \"AI-generated\"?",
                 "a": "Generally no. The official Article 50 summary provides an exception when the system performs only an assistive function for standard editing tasks, such as grammar correction, or when it does not substantially modify the input data or its semantics. CorrectAI does flag sense rewordings, for which a notice becomes advisable."
             },
             {
@@ -53,7 +53,7 @@
             },
             {
                 "q": "Are the corrections foolproof?",
-                "a": "No. The service is free and relies on free models, which is precisely the other side of the coin: a result may contain errors, or correct nothing on an already-correct text. Re-run the call if the result seems incomplete, and always reread before publishing — you remain the author and the one responsible for the final text."
+                "a": "No. The service is free and relies on free models, which is precisely the other side of the coin: a result may contain errors, or correct nothing on an already-correct text. Re-run the call if the result seems incomplete, and always reread before publishing - you remain the author and the one responsible for the final text."
             }
         ]
     },
@@ -61,7 +61,7 @@
         "tagline": "A helping hand for flawless texts.",
         "rights": "© {year} {site}. All rights reserved.",
         "builtWith": "Built with Next.js, Material UI, next-intl and OpenRouter",
-        "poweredBy": "Powered by <next>Next.js</next> · Deployed on <netlify>Netlify</netlify>"
+        "poweredBy": "Powered by <next>Next.js</next> | Deployed on <netlify>Netlify</netlify>"
     },
     "cookie": {
         "message": "This site uses cookies and third-party services that require your consent, for the purposes below. You can accept or refuse them.",
@@ -89,10 +89,11 @@
         "invalid": "Invalid request.",
         "generic": "AI generation failed. Retry.",
         "empty": "The AI returned no text. Please retry.",
+        "unusable": "The AI reply could not be used. Please retry, this attempt was not counted.",
         "successPrefix": "AI reply: "
     },
     "common": {
-        "loading": "Loading…",
+        "loading": "Loading...",
         "close": "Close",
         "newTab": "(new tab)"
     },
@@ -108,7 +109,7 @@
                 {
                     "heading": "Site publisher",
                     "body": [
-                        "This website is published by {editorName}, a sole trader operating under the trade name {tradeName}, registered under SIREN number {siren} (APE code {apeCode} – Computer programming), listed in the national register of enterprises, with registered office {addressKind, select, city {in {address}} other {at {address}}}. Sole proprietorship without share capital; activity declared on {declaredDate}.",
+                        "This website is published by {editorName}, a sole trader operating under the trade name {tradeName}, registered under SIREN number {siren} (APE code {apeCode} - Computer programming), listed in the national register of enterprises, with registered office {addressKind, select, city {in {address}} other {at {address}}}. Sole proprietorship without share capital; activity declared on {declaredDate}.",
                         "Publication director: {publicationDirector}. Contact: {contactEmail}."
                     ]
                 },
@@ -155,7 +156,7 @@
                 {
                     "heading": "Data controller",
                     "body": [
-                        "The data controller is {editorName}, a sole trader operating under the trade name {tradeName}, registered under SIREN number {siren} (APE code {apeCode} – Computer programming), listed in the national register of enterprises, with registered office {addressKind, select, city {in {address}} other {at {address}}}.",
+                        "The data controller is {editorName}, a sole trader operating under the trade name {tradeName}, registered under SIREN number {siren} (APE code {apeCode} - Computer programming), listed in the national register of enterprises, with registered office {addressKind, select, city {in {address}} other {at {address}}}.",
                         "Contact: {contactEmail}. For any question regarding data protection, you may use this e-mail address."
                     ]
                 },
@@ -388,14 +389,14 @@
         "reset": "Reset",
         "resetTip": "Clear both areas to type your own text",
         "languageAria": "Detected language: {name}",
-        "lockedTip": "Locked — click “Reset” or an example to edit",
+        "lockedTip": "Locked - click \"Reset\" or an example to edit",
         "limit": "Limit: {max} characters",
-        "inputPlaceholder": "Type or paste the text to correct…",
+        "inputPlaceholder": "Type or paste the text to correct...",
         "outputPlaceholder": "The corrected text will appear here, with changes highlighted.",
         "modified": "Modified",
         "modifiedTip": "You edited the text since the last result: the shown correction is stale. Re-run to refresh it.",
         "run": "Run correction",
-        "running": "Correcting…",
+        "running": "Correcting...",
         "notice": {
             "wait": "Possible wait: a few seconds up to 30 s (free LLM queue).",
             "thirdParty": "LLM call via {provider} (free model). AI = third party, even when free.",
@@ -426,15 +427,15 @@
                 "message": "Lots of spelling fixes applied."
             }
         },
-        "counts": "{form, plural, =0 {0 form corrections} one {# form correction} other {# form corrections}} · {content, plural, =0 {0 rewordings} one {# rewording} other {# rewordings}}",
+        "counts": "{form, plural, =0 {0 form corrections} one {# form correction} other {# form corrections}} | {content, plural, =0 {0 rewordings} one {# rewording} other {# rewordings}}",
         "badge": {
             "ready": "Ready to post",
-            "review": "Ready to post · review",
-            "tag": "“AI” tag required"
+            "review": "Ready to post | review",
+            "tag": "\"AI\" tag required"
         },
         "explain": {
-            "tag": "Rewording detected: meaning or voice was altered. Under Art. 50 of Regulation (EU) 2024/1689, add an “AI-modified/generated” notice when publishing.",
-            "review": "Form-only corrections (spelling, grammar, punctuation): the author stays human, no AI notice is required (Recital 133). But the tool touched a lot — reread to confirm the meaning is still yours."
+            "tag": "Rewording detected: meaning or voice was altered. Under Art. 50 of Regulation (EU) 2024/1689, add an \"AI-modified/generated\" notice when publishing.",
+            "review": "Form-only corrections (spelling, grammar, punctuation): the author stays human, no AI notice is required (Recital 133). But the tool touched a lot - reread to confirm the meaning is still yours."
         },
         "tip": {
             "tag": "Substantial rewording: AI notice required when publishing.",
@@ -442,7 +443,7 @@
         },
         "confirm": {
             "title": "Replace typed text?",
-            "body": "You are about to load the “{label}” example and lose the text you typed. This is immediate and cannot be undone. Continue?",
+            "body": "You are about to load the \"{label}\" example and lose the text you typed. This is immediate and cannot be undone. Continue?",
             "cancel": "Cancel",
             "confirm": "Load example"
         },
@@ -485,7 +486,7 @@
             "intro": "Non-exhaustive summary of the official page on the transparency rules of Article 50 of Regulation (EU) 2024/1689.",
             "bullets": [
                 "Since 2 August 2026, Article 50 imposes transparency duties in four cases: direct interaction with an AI, synthetic content, emotion recognition or biometric classification, deepfakes and public-interest texts.",
-                "For generated content, providers must mark outputs in a machine-readable way and allow them to be identified as artificially generated or manipulated; an “AI Omnibus” grace period runs until 2 December 2026 for that marking.",
+                "For generated content, providers must mark outputs in a machine-readable way and allow them to be identified as artificially generated or manipulated; an \"AI Omnibus\" grace period runs until 2 December 2026 for that marking.",
                 "Key exception for CorrectAI: the duty does not apply when the system performs only an assistive function for standard editing tasks, such as grammar correction, or when it does not substantially modify the input data or its semantics.",
                 "The information must be clear and distinguishable, at the latest at the time of first interaction or exposure."
             ],
@@ -516,7 +517,7 @@
     },
     "meta": {
         "home": {
-            "title": "CorrectAI – AI spelling & grammar checker",
+            "title": "CorrectAI - AI spelling & grammar checker",
             "description": "Fix spelling, grammar and punctuation with AI without changing your style. Simple, fast, and true to your voice."
         }
     },
@@ -531,6 +532,6 @@
         "policy": "Disqus privacy policy",
         "show": "Show comments",
         "always": "Always show comments",
-        "loading": "Loading comments…"
+        "loading": "Loading comments..."
     }
 }

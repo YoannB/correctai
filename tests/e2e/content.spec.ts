@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 test.describe("Home content & SEO", () => {
     test("localized title, description and hreflang alternates", async ({ page }) => {
         await page.goto("/fr");
-        await expect(page).toHaveTitle("CorrectAI – Correction orthographique & grammaticale par IA");
+        await expect(page).toHaveTitle("CorrectAI - Correction orthographique & grammaticale par IA");
         await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /orthographe, grammaire/);
         for (const lang of ["fr", "en", "es", "de", "it", "pt", "x-default"]) {
             await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`)).toHaveCount(1);

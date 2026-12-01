@@ -53,7 +53,7 @@
             },
             {
                 "q": "As correções são infalíveis?",
-                "a": "Não. O serviço é gratuito e apoia-se em modelos gratuitos, e esse é justamente o outro lado da moeda: um resultado pode conter erros, ou não corrigir nada num texto já correto. Execute novamente a chamada se o resultado parecer incompleto, e releia sempre antes de publicar — continua a ser o autor e o responsável pelo texto final."
+                "a": "Não. O serviço é gratuito e apoia-se em modelos gratuitos, e esse é justamente o outro lado da moeda: um resultado pode conter erros, ou não corrigir nada num texto já correto. Execute novamente a chamada se o resultado parecer incompleto, e releia sempre antes de publicar - continua a ser o autor e o responsável pelo texto final."
             }
         ]
     },
@@ -61,7 +61,7 @@
         "tagline": "Um empurrão para textos sem erros.",
         "rights": "© {year} {site}. Todos os direitos reservados.",
         "builtWith": "Construído com Next.js, Material UI, next-intl e OpenRouter",
-        "poweredBy": "Feito com <next>Next.js</next> · Publicado na <netlify>Netlify</netlify>"
+        "poweredBy": "Feito com <next>Next.js</next> | Publicado na <netlify>Netlify</netlify>"
     },
     "cookie": {
         "message": "Este site utiliza cookies e serviços de terceiros que requerem o seu consentimento, para as finalidades indicadas abaixo. Pode aceitá-los ou recusá-los.",
@@ -89,10 +89,11 @@
         "invalid": "Pedido inválido.",
         "generic": "A geração de IA falhou. Tente novamente.",
         "empty": "A IA não devolveu qualquer texto. Por favor, tente novamente.",
+        "unusable": "A resposta da IA não pode ser usada. Tente novamente, esta tentativa não foi contabilizada.",
         "successPrefix": "Resposta da IA: "
     },
     "common": {
-        "loading": "Carregamento…",
+        "loading": "Carregamento...",
         "close": "Fechar",
         "newTab": "(novo separador)"
     },
@@ -108,7 +109,7 @@
                 {
                     "heading": "Editor do site",
                     "body": [
-                        "O presente website é editado por {editorName}, empresário individual que exerce atividade sob a insígnia {tradeName}, registado sob o número SIREN {siren} (código APE {apeCode} – Programação informática), inscrito no registo nacional das empresas, com sede situada em {address}. Empresa individual sem capital social; atividade declarada em {declaredDate}.",
+                        "O presente website é editado por {editorName}, empresário individual que exerce atividade sob a insígnia {tradeName}, registado sob o número SIREN {siren} (código APE {apeCode} - Programação informática), inscrito no registo nacional das empresas, com sede situada em {address}. Empresa individual sem capital social; atividade declarada em {declaredDate}.",
                         "Diretor da publicação: {publicationDirector}. Contacto: {contactEmail}."
                     ]
                 },
@@ -155,7 +156,7 @@
                 {
                     "heading": "Responsável pelo tratamento",
                     "body": [
-                        "O responsável pelo tratamento é {editorName}, empresário individual que exerce atividade sob a insígnia {tradeName}, registado sob o número SIREN {siren} (código APE {apeCode} – Programação informática), inscrito no registo nacional das empresas, com sede situada em {address}.",
+                        "O responsável pelo tratamento é {editorName}, empresário individual que exerce atividade sob a insígnia {tradeName}, registado sob o número SIREN {siren} (código APE {apeCode} - Programação informática), inscrito no registo nacional das empresas, com sede situada em {address}.",
                         "Contacto: {contactEmail}. Para qualquer questão relativa à proteção de dados, pode utilizar este endereço de e-mail."
                     ]
                 },
@@ -315,7 +316,7 @@
                             "when": ["consent"]
                         },
                         {
-                            "text": "Até dar o seu acordo, apenas são depositados cookies estritamente necessários. A sua escolha é recordada e pode ser alterada a qualquer momento através da ligação “Cookies” no rodapé.",
+                            "text": "Até dar o seu acordo, apenas são depositados cookies estritamente necessários. A sua escolha é recordada e pode ser alterada a qualquer momento através da ligação \"Cookies\" no rodapé.",
                             "when": ["consent"]
                         }
                     ]
@@ -337,7 +338,7 @@
                     "heading": "As suas escolhas",
                     "body": [
                         {
-                            "text": "Pode aceitar ou recusar cookies não essenciais a qualquer momento através do banner ou da página “Cookies”.",
+                            "text": "Pode aceitar ou recusar cookies não essenciais a qualquer momento através do banner ou da página \"Cookies\".",
                             "when": ["consent"]
                         },
                         "Pode também configurar o seu browser para bloquear ou eliminar cookies; algumas funcionalidades do site poderão então não funcionar corretamente."
@@ -388,14 +389,14 @@
         "reset": "Repor",
         "resetTip": "Esvaziar as duas áreas para escrever o seu próprio texto",
         "languageAria": "Idioma detetado: {name}",
-        "lockedTip": "Bloqueado — clique em «Repor» ou num exemplo para editar",
+        "lockedTip": "Bloqueado - clique em «Repor» ou num exemplo para editar",
         "limit": "Limite: {max} caracteres",
-        "inputPlaceholder": "Escreva ou cole o texto a corrigir…",
+        "inputPlaceholder": "Escreva ou cole o texto a corrigir...",
         "outputPlaceholder": "O texto corrigido aparecerá aqui, com as alterações destacadas.",
         "modified": "Modificado",
         "modifiedTip": "Você editou o texto desde o último resultado: a correção exibida está desatualizada. Execute novamente para atualizá-la.",
         "run": "Iniciar correção",
-        "running": "A corrigir…",
+        "running": "A corrigir...",
         "notice": {
             "wait": "Espera possível: de alguns segundos até 30 s (fila de LLM gratuita).",
             "thirdParty": "Chamada a um LLM via {provider} (modelo gratuito). A IA é terceira, mesmo gratuita.",
@@ -426,15 +427,15 @@
                 "message": "Muitos erros ortográficos corrigidos."
             }
         },
-        "counts": "{form, plural, =0 {0 correções de forma} one {# correção de forma} other {# correções de forma}} · {content, plural, =0 {0 reformulações} one {# reformulação} other {# reformulações}}",
+        "counts": "{form, plural, =0 {0 correções de forma} one {# correção de forma} other {# correções de forma}} | {content, plural, =0 {0 reformulações} one {# reformulação} other {# reformulações}}",
         "badge": {
             "ready": "Pronto a publicar",
-            "review": "Pronto a publicar · rever",
+            "review": "Pronto a publicar | rever",
             "tag": "Etiqueta «IA» necessária"
         },
         "explain": {
             "tag": "Reformulação detetada: sentido ou voz alterados. Nos termos do art. 50 do Regulamento (UE) 2024/1689, adicione uma menção «modificado/gerado por IA» ao publicar.",
-            "review": "Apenas correções de forma (ortografia, gramática, pontuação): o autor continua humano, nenhuma menção de IA é necessária (considerando 133). Mas a ferramenta mexeu muito — reveja para confirmar que o sentido ainda é seu."
+            "review": "Apenas correções de forma (ortografia, gramática, pontuação): o autor continua humano, nenhuma menção de IA é necessária (considerando 133). Mas a ferramenta mexeu muito - reveja para confirmar que o sentido ainda é seu."
         },
         "tip": {
             "tag": "Reformulação substancial: menção de IA obrigatória ao publicar.",
@@ -516,7 +517,7 @@
     },
     "meta": {
         "home": {
-            "title": "CorrectAI – Corretor ortográfico e gramatical com IA",
+            "title": "CorrectAI - Corretor ortográfico e gramatical com IA",
             "description": "Corrija ortografia, gramática e pontuação com IA sem alterar o seu estilo. Simples, rápido e fiel à sua voz."
         }
     },
@@ -531,6 +532,6 @@
         "policy": "Política de privacidade do Disqus",
         "show": "Mostrar os comentários",
         "always": "Mostrar sempre os comentários",
-        "loading": "A carregar os comentários…"
+        "loading": "A carregar os comentários..."
     }
 }

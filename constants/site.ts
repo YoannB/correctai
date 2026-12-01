@@ -28,7 +28,7 @@ import { normalizeSiteUrl } from "../lib/site-url";
 
 export const SITE_NAME = "CorrectAI";
 /** Root metadata fallbacks (pages set their own localized title/description). */
-export const DEFAULT_TITLE = "CorrectAI – AI spelling & grammar checker";
+export const DEFAULT_TITLE = "CorrectAI - AI spelling & grammar checker";
 export const DEFAULT_DESCRIPTION = "Fix spelling, grammar and punctuation with AI without changing your style.";
 export const GITHUB_URL = "https://github.com/YoannB/correctai";
 // Never ends with "/" (lib/site-url.ts): consumers append paths to it.
