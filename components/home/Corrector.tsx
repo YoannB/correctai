@@ -217,7 +217,8 @@ export function Corrector() {
                         size="sm"
                         onClick={askReset}
                         disabled={pending || (input === "" && result === null)}
-                        ariaLabel={t("resetTip")}
+                        // The visible label first, then the tip (WCAG 2.5.3 label in name).
+                        ariaLabel={`${t("reset")}. ${t("resetTip")}`}
                     >
                         ↻ {t("reset")}
                     </Button>

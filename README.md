@@ -26,7 +26,7 @@ Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Material UI 9 de
 OpenRouter via le Vercel AI SDK · Vitest, Playwright, Storybook 10 · Netlify.
 
 **Version : CorrectAI 1.3.1, moteur issu du boilerplate [Axons](https://github.com/YoannB/axons)
-[v0.19.1](https://github.com/YoannB/axons/tree/v0.19.1).**
+[v0.20.0](https://github.com/YoannB/axons/tree/v0.20.0).**
 
 `AGENTS.md` et `docs/` décrivent le moteur (en anglais) pour les agents de code.
 

@@ -9,7 +9,10 @@
         "github": "GitHub",
         "menu": "Menü",
         "tagline": "Textkorrektur mit KI",
-        "taglineSub": "Rechtschreibung • Grammatik • Stil"
+        "taglineSub": "Rechtschreibung • Grammatik • Stil",
+        "mainLabel": "Hauptmenü",
+        "footerLabel": "Fußzeile",
+        "breadcrumbLabel": "Brotkrumen"
     },
     "hero": {
         "limitSuffix": "Begrenzt: {count} KI-Aufrufe / Tag",
@@ -74,7 +77,8 @@
             "analytics": "Reichweitenmessung",
             "ads": "Werbung",
             "comments": "Kommentare (Disqus, Drittanbieterdienst)"
-        }
+        },
+        "label": "Cookie-Einwilligung"
     },
     "theme": {
         "light": "Hell",
@@ -95,7 +99,9 @@
     "common": {
         "loading": "Laden...",
         "close": "Schließen",
-        "newTab": "(neuer Tab)"
+        "newTab": "(neuer Tab)",
+        "skipToContent": "Zum Inhalt springen",
+        "notifications": "Benachrichtigungen"
     },
     "pages": {
         "sitemap": {
