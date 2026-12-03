@@ -11,6 +11,11 @@
     --border-2: #2a3658;
     --accent-1: #7c5cff;
     --accent-2: #22d3ee;
+    /* The accents used as TEXT colours (WCAG AA 4.5:1 on the backgrounds and surfaces of the theme,
+       tests/e2e/a11y.spec.ts): --accent-1 (#7c5cff) is ~4.2:1 on --surface-1, so ghost/outlined
+       button labels take a lighter violet; --accent-2 passes as is in the dark theme. */
+    --accent-1-text: #9479ff;
+    --accent-2-text: var(--accent-2);
     --danger: #ff5470;
     --ok: #27d39a;
     --warn: #f59e0b;
@@ -47,6 +52,11 @@
     --bg-1: #e8ecf4;
     --surface-1: #ffffff;
     --surface-2: #f4f6fb;
+    /* Light theme: --accent-1 is ~4.3:1 on white and --accent-2 ~1.6:1 on the light backgrounds,
+       so their TEXT variants are darker: >= 4.6:1 (violet) and >= 5:1 (cyan) on --bg-0, --bg-1 and
+       both surfaces. */
+    --accent-1-text: #6544e8;
+    --accent-2-text: #0b6680;
     --text-1: #101728;
     --text-2: #3c4763;
     --muted: #5d6884;

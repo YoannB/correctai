@@ -9,7 +9,10 @@
         "github": "GitHub",
         "menu": "Menu",
         "tagline": "Corrigez votre texte avec l'IA",
-        "taglineSub": "Orthographe • Grammaire • Style"
+        "taglineSub": "Orthographe • Grammaire • Style",
+        "mainLabel": "Principale",
+        "footerLabel": "Pied de page",
+        "breadcrumbLabel": "Fil d'Ariane"
     },
     "hero": {
         "limitSuffix": "Limité : {count} appels IA / jour",
@@ -74,7 +77,8 @@
             "analytics": "Mesure d'audience",
             "ads": "Publicité",
             "comments": "Commentaires (Disqus, service tiers)"
-        }
+        },
+        "label": "Consentement aux cookies"
     },
     "theme": {
         "light": "Clair",
@@ -95,7 +99,9 @@
     "common": {
         "loading": "Chargement...",
         "close": "Fermer",
-        "newTab": "(nouvel onglet)"
+        "newTab": "(nouvel onglet)",
+        "skipToContent": "Aller au contenu",
+        "notifications": "Notifications"
     },
     "pages": {
         "sitemap": {

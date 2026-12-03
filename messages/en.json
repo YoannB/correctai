@@ -9,7 +9,10 @@
         "github": "GitHub",
         "menu": "Menu",
         "tagline": "Fix your text with AI",
-        "taglineSub": "Spelling • Grammar • Style"
+        "taglineSub": "Spelling • Grammar • Style",
+        "mainLabel": "Main",
+        "footerLabel": "Footer",
+        "breadcrumbLabel": "Breadcrumb"
     },
     "hero": {
         "limitSuffix": "Limited: {count} AI calls / day",
@@ -74,7 +77,8 @@
             "analytics": "Audience measurement",
             "ads": "Advertising",
             "comments": "Comments (Disqus, a third-party service)"
-        }
+        },
+        "label": "Cookie consent"
     },
     "theme": {
         "light": "Light",
@@ -95,7 +99,9 @@
     "common": {
         "loading": "Loading...",
         "close": "Close",
-        "newTab": "(new tab)"
+        "newTab": "(new tab)",
+        "skipToContent": "Skip to content",
+        "notifications": "Notifications"
     },
     "pages": {
         "sitemap": {

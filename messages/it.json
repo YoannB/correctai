@@ -9,7 +9,10 @@
         "github": "GitHub",
         "menu": "Menu",
         "tagline": "Correggi il testo con l'IA",
-        "taglineSub": "Ortografia • Grammatica • Stile"
+        "taglineSub": "Ortografia • Grammatica • Stile",
+        "mainLabel": "Principale",
+        "footerLabel": "Piè di pagina",
+        "breadcrumbLabel": "Percorso di navigazione"
     },
     "hero": {
         "limitSuffix": "Limitato: {count} chiamate IA / giorno",
@@ -74,7 +77,8 @@
             "analytics": "Misurazione del pubblico",
             "ads": "Pubblicità",
             "comments": "Commenti (Disqus, servizio di terze parti)"
-        }
+        },
+        "label": "Consenso ai cookie"
     },
     "theme": {
         "light": "Chiaro",
@@ -95,7 +99,9 @@
     "common": {
         "loading": "Caricamento...",
         "close": "Chiudi",
-        "newTab": "(nuova scheda)"
+        "newTab": "(nuova scheda)",
+        "skipToContent": "Vai al contenuto",
+        "notifications": "Notifiche"
     },
     "pages": {
         "sitemap": {
