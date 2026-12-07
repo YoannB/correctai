@@ -3,6 +3,8 @@ import {
     LEAD_MARGIN,
     languageScores,
     languageTokens,
+    SHORT_LEAD_MARGIN,
+    SHORT_TEXT_TOKENS,
     STOP_WORDS,
     type DetectableLanguage,
 } from "@/lib/text/detect-language";
@@ -117,16 +119,38 @@ describe("detectLanguage", () => {
     it("a near-tie the fallback is part of keeps the fallback", () => {
         // "con" is es/it (0.5 each): the fallback it wins over es, first in list order.
         expect(detectLanguage("con", "it")).toBe("it");
-        // fr ("notre" = 1) leads the fallback it ("con" = 0.5) by exactly LEAD_MARGIN => fr.
-        expect(detectLanguage("notre con", "it")).toBe("fr");
+        // fr ("notre" = 1) leads the fallback it ("con" = 0.5) by exactly LEAD_MARGIN => fr
+        // (padded to SHORT_TEXT_TOKENS tokens with non-stop words: not a short text).
+        expect(detectLanguage("notre con aa bb cc dd ee ff", "it")).toBe("fr");
     });
     it("a tie between non-fallback languages keeps the first profile in list order", () => {
-        expect(detectLanguage("con", null)).toBe("es");
-        expect(detectLanguage("con", "xx")).toBe("es");
+        expect(detectLanguage("con aa bb cc dd ee ff gg", null)).toBe("es");
+        expect(detectLanguage("con aa bb cc dd ee ff gg", "xx")).toBe("es");
     });
     it("LEAD_MARGIN is less than one distinctive word", () => {
         expect(LEAD_MARGIN).toBeGreaterThan(0);
         expect(LEAD_MARGIN).toBeLessThan(1);
+    });
+    describe("short texts (under SHORT_TEXT_TOKENS tokens) need SHORT_LEAD_MARGIN over the fallback", () => {
+        it("real case: a French typo that is an Italian word (« alle ») keeps French", () => {
+            expect(detectLanguage("Tu es alle a la fete.", "fr")).toBe("fr");
+            expect(detectLanguage("Tu es allé à la fête.", "fr")).toBe("fr");
+        });
+        it("« a » / « à » vote for French (accents are stripped)", () => {
+            expect(languageScores("a").fr).toBeCloseTo(1 / 3);
+            expect(detectLanguage("Il va a Paris", "en")).toBe("en");
+            expect(detectLanguage("Il va a Paris avec sa mere ce matin", "en")).toBe("fr");
+        });
+        it("half a vote is not enough on a short text, one distinctive word more is", () => {
+            expect(detectLanguage("notre con", "it")).toBe("it");
+            expect(detectLanguage("con", null)).toBeNull();
+            expect(detectLanguage("Ciao, come stai ?", "fr")).toBe("it");
+        });
+        it("the short margin is one distinctive word, above LEAD_MARGIN", () => {
+            expect(SHORT_LEAD_MARGIN).toBe(1);
+            expect(SHORT_LEAD_MARGIN).toBeGreaterThan(LEAD_MARGIN);
+            expect(SHORT_TEXT_TOKENS).toBeGreaterThan(1);
+        });
     });
     it("a clear lead overrides the fallback", () => {
         expect(detectLanguage("Bravo à toute l'équipe, notre impact a doublé.", "es")).toBe("fr");
