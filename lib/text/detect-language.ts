@@ -21,7 +21,7 @@ export function languageTokens(text: string): string[] {
 // away from the languages that lack them. Elided fragments count: fr "j'", "qu'", "n'"; it
 // "dell'", "nell'"; en "'s", "n't" -> "t".
 const LISTS: Record<DetectableLanguage, string> = {
-    fr: `le la les des du au aux un une de et ou est sont etait etaient sera ont ai as avons avez avais avait
+    fr: `le la les des du au aux un une de et ou a est sont etait etaient sera ont ai as avons avez avais avait
         avaient suis es sommes etes ete etre avoir fait faire vous nous je tu il ils elle elles on ne pas plus
         tres aussi mais donc car qui que quoi dont avec sans pour dans sur sous chez par en y si me te se moi
         toi lui mon ma mes ton ta tes son sa ses notre nos votre vos leur leurs ce cet cette ces cela ceci ca
@@ -78,6 +78,13 @@ for (const code of LANGS) {
 
 /** Below this lead (in votes) over the fallback, the fallback is kept: less than one distinctive word. */
 export const LEAD_MARGIN = 0.5;
+/**
+ * A text with fewer word tokens than this is SHORT: one look-alike word (a French typo "alle"
+ * is Italian "alle") must not flip it, so the winner needs SHORT_LEAD_MARGIN (one full
+ * distinctive word) over the fallback.
+ */
+export const SHORT_TEXT_TOKENS = 8;
+export const SHORT_LEAD_MARGIN = 1;
 
 /** Weighted stop-word votes per language (a word shared by k languages counts 1/k for each). */
 export function languageScores(text: string): Record<DetectableLanguage, number> {
@@ -91,7 +98,7 @@ export function languageScores(text: string): Record<DetectableLanguage, number>
 
 /**
  * The language with the most stop-word votes in `text`. The `fallback` is returned unless the
- * winner leads it by at least LEAD_MARGIN: no stop word (empty, too short, another language),
+ * winner leads it by at least LEAD_MARGIN (SHORT_LEAD_MARGIN under SHORT_TEXT_TOKENS tokens): no stop word (empty, too short, another language),
  * only words shared by several languages, or a near-tie the fallback is part of. A fallback
  * that is not a detectable language scores 0. Ties between other languages keep list order
  * (fr, en, es, de, it, pt).
@@ -103,5 +110,6 @@ export function detectLanguage<F extends string | null>(text: string, fallback: 
     const fallbackScore = (LANGS as readonly (string | null)[]).includes(fallback)
         ? scores[fallback as DetectableLanguage]
         : 0;
-    return scores[best] - fallbackScore < LEAD_MARGIN ? fallback : best;
+    const margin = languageTokens(text).length < SHORT_TEXT_TOKENS ? SHORT_LEAD_MARGIN : LEAD_MARGIN;
+    return scores[best] - fallbackScore < margin ? fallback : best;
 }

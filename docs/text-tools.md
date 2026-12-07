@@ -27,7 +27,9 @@ NOT here.
   among the six shipped locales (accent/apostrophe-insensitive tokens; a word shared by k
   languages votes 1/k each, `languageScores` exposes the tally). The `fallback` (usually the
   UI locale) wins unless another language leads it by `LEAD_MARGIN` (half a vote): no match,
-  only shared words, or a near-tie. Its tests also run every `corrector.examples.*` text found
+  only shared words, or a near-tie. A short text (under `SHORT_TEXT_TOKENS` word tokens) needs
+  `SHORT_LEAD_MARGIN` (one full distinctive word): a single look-alike typo (French "alle" is
+  Italian "alle") must not flip it. Its tests also run every `corrector.examples.*` text found
   in `messages/*.json` (an app's tool examples), each against its own locale. A hint to
   preselect a language flag next to an editor, NOT a classifier (short or mixed texts
   can fail); derive it at render, never store it.
