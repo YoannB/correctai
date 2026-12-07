@@ -1,4 +1,11 @@
-import { classifyOp, classifyOps, levenshtein, verdictFor } from "@/lib/correct/verdict";
+import {
+    classifyOp,
+    classifyOps,
+    levenshtein,
+    REVIEW_MIN_FIXES,
+    REVIEW_THRESHOLD,
+    verdictFor,
+} from "@/lib/correct/verdict";
 import { diffWords } from "@/lib/text/diff";
 import { similarityPercent } from "@/lib/text/similarity";
 import { describe, expect, it } from "vitest";
@@ -50,6 +57,7 @@ describe("verdictFor", () => {
         const ops = diffWords(before, after);
         const v = verdictFor(ops, similarityPercent(ops, before, after));
         expect(v).toEqual({
+            level: "great",
             formCount: 1,
             contentCount: 0,
             requireAiTag: false,
@@ -62,16 +70,44 @@ describe("verdictFor", () => {
         const after = "Un excellent partage.";
         const ops = diffWords(before, after);
         const v = verdictFor(ops, similarityPercent(ops, before, after));
+        expect(v.level).toBe("reworded");
         expect(v.requireAiTag).toBe(true);
         expect(v.readyToPost).toBe(false);
         expect(v.reviewAdvised).toBe(false);
     });
-    it("form-only but below the review threshold => review advised", () => {
-        const v = verdictFor([{ type: "replace", text: "côté", old: "coté" }], 80);
-        expect(v.reviewAdvised).toBe(true);
+
+    const fixes = (n: number) => Array.from({ length: n }, () => ({ type: "replace" as const, text: "à", old: "a" }));
+
+    it("no edit => perfect", () => {
+        expect(verdictFor([], 100).level).toBe("perfect");
+    });
+    it("a short text with ONE accent fix (4 words, 75%) stays great: no re-read, ready to post", () => {
+        const before = "Il va a Paris";
+        const after = "Il va à Paris";
+        const ops = diffWords(before, after);
+        const percent = similarityPercent(ops, before, after);
+        expect(percent).toBe(75);
+        expect(verdictFor(ops, percent)).toMatchObject({ level: "great", reviewAdvised: false, readyToPost: true });
+    });
+    it("two form fixes stay great even at a low percentage", () => {
+        expect(verdictFor(fixes(2), 50)).toMatchObject({ level: "great", reviewAdvised: false });
+    });
+    it(`${REVIEW_MIN_FIXES}+ form fixes at or above ${REVIEW_THRESHOLD}% => good`, () => {
+        expect(verdictFor(fixes(REVIEW_MIN_FIXES), REVIEW_THRESHOLD)).toMatchObject({
+            level: "good",
+            reviewAdvised: false,
+        });
+    });
+    it(`${REVIEW_MIN_FIXES}+ form fixes below ${REVIEW_THRESHOLD}% => low, re-read advised`, () => {
+        expect(verdictFor(fixes(REVIEW_MIN_FIXES), REVIEW_THRESHOLD - 1)).toMatchObject({
+            level: "low",
+            reviewAdvised: true,
+            readyToPost: true,
+        });
     });
     it("custom threshold", () => {
-        expect(verdictFor([], 95, 99).reviewAdvised).toBe(true);
+        expect(verdictFor(fixes(REVIEW_MIN_FIXES), 95, 99).reviewAdvised).toBe(true);
+        expect(verdictFor([], 95, 99).reviewAdvised).toBe(false);
     });
 });
 

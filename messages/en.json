@@ -431,6 +431,10 @@
             "low": {
                 "label": "Many corrections",
                 "message": "Lots of spelling fixes applied."
+            },
+            "reworded": {
+                "label": "Rewording detected",
+                "message": "The meaning or voice of the text has changed."
             }
         },
         "counts": "{form, plural, =0 {0 form corrections} one {# form correction} other {# form corrections}} | {content, plural, =0 {0 rewordings} one {# rewording} other {# rewordings}}",

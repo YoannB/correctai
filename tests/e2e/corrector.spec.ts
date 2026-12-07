@@ -96,6 +96,37 @@ test.describe("Corrector — AI call (client boundary)", () => {
         await expect(tool(page).locator(".corrector__result--fresh")).toHaveCount(1);
     });
 
+    // lib/correct/verdict: colour and label follow the KIND and NUMBER of edits, not the percentage.
+    for (const [name, source, corrected, label, badge, tone] of [
+        [
+            "one accent in a short text (75%)",
+            "Il va a Paris",
+            "Il va à Paris",
+            "Très bon !",
+            "Prêt à poster",
+            "success",
+        ],
+        [
+            "three form fixes at 50%",
+            "Tu es alle a la fete.",
+            "Tu es allé à la fête.",
+            "Nombreuses corrections",
+            "à relire",
+            "success",
+        ],
+        ["a rewording", "Il va a Paris", "Il part pour Lyon", "Reformulation détectée", "Tag « IA » requis", "warning"],
+    ] as const) {
+        test(`verdict: ${name}`, async ({ page }) => {
+            await mockRun(page, { body: reply(corrected) });
+            await ready(page);
+            await typeText(page, source);
+            await runButton(page).click();
+            const score = tool(page).locator(`.corrector-score--${tone}`);
+            await expect(score.getByText(label, { exact: true })).toBeVisible();
+            await expect(score.getByText(badge)).toBeVisible();
+        });
+    }
+
     test("on an example whose stored correction is already shown, the reply is still confirmed", async ({ page }) => {
         // The default example already displays its correction: without feedback the call looked like a no-op.
         await mockRun(page, { body: reply("Texte déjà parfait.") });

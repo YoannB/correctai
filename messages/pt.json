@@ -431,6 +431,10 @@
             "low": {
                 "label": "Muitas correções",
                 "message": "Muitos erros ortográficos corrigidos."
+            },
+            "reworded": {
+                "label": "Reformulação detetada",
+                "message": "O sentido ou a voz do texto mudou."
             }
         },
         "counts": "{form, plural, =0 {0 correções de forma} one {# correção de forma} other {# correções de forma}} | {content, plural, =0 {0 reformulações} one {# reformulação} other {# reformulações}}",
