@@ -431,6 +431,10 @@
             "low": {
                 "label": "Nombreuses corrections",
                 "message": "Beaucoup de fautes de forme corrigées."
+            },
+            "reworded": {
+                "label": "Reformulation détectée",
+                "message": "Le sens ou la voix du texte a changé."
             }
         },
         "counts": "{form, plural, =0 {0 corrections de forme} one {# correction de forme} other {# corrections de forme}} | {content, plural, =0 {0 reformulations} one {# reformulation} other {# reformulations}}",

@@ -96,17 +96,14 @@ for (const theme of THEMES) {
 
 // CorrectAI's tool (components/home/Corrector.tsx) in every state a visitor can see: the
 // home scan above covers the arrival state (stored correction, "success" band); these drive it
-// through the other score bands, the stale result, the confirm dialog and the toasts.
+// through the verdict levels, the stale result, the confirm dialog and the toasts.
 // /api/run is mocked (tests/e2e/support/ai.ts): no spec reaches the model.
 const SCORE_CASES = [
-    // [tone, source, corrected]: similarity 100 / 94 / 25 (lib/text/similarity, constants/corrector BAND_TONES).
-    ["success", "Texte deja parfait.", "Texte deja parfait."],
-    [
-        "warning",
-        "Le chat dort sur le canape du salon depuis ce matin avec son ami le chien.",
-        "Le chat dort sur le canapé du salon depuis ce matin avec son ami le chien.",
-    ],
-    ["error", "Le chat dort sur le canape du salon.", "Le chien mange dans la cuisine du voisin."],
+    // [case, tone, source, corrected] (lib/correct/verdict levels, constants/corrector LEVEL_TONES):
+    // no edit; three form fixes at 50% (green label, "re-read" info chip); a rewording.
+    ["perfect", "success", "Texte deja parfait.", "Texte deja parfait."],
+    ["re-read", "success", "Tu es alle a la fete.", "Tu es allé à la fête."],
+    ["reworded", "warning", "Le chat dort sur le canape du salon.", "Le chien mange dans la cuisine du voisin."],
 ] as const;
 
 for (const theme of THEMES) {
@@ -128,8 +125,8 @@ for (const theme of THEMES) {
                 .click();
         }
 
-        for (const [tone, source, corrected] of SCORE_CASES) {
-            test(`score band "${tone}", result pane, legend and toast`, async ({ page }) => {
+        for (const [name, tone, source, corrected] of SCORE_CASES) {
+            test(`verdict "${name}" (${tone}), result pane, legend and toast`, async ({ page }) => {
                 await correct(page, source, corrected);
                 await expect(tool(page).locator(`.corrector-score--${tone}`)).toBeVisible();
                 await expect(page.locator('.toast-region [role="alert"]').first()).toBeVisible();

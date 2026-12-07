@@ -20,6 +20,39 @@ Site en ligne : https://correctai-preview.netlify.app
 - **Exemples** pré-corrigés affichés sans appel IA, quota quotidien par utilisateur, six langues (français à la
   racine, puis `en`, `es`, `de`, `it`, `pt`).
 
+## Règles du verdict
+
+Ce que dit la loi, et ce que CorrectAI en a déduit. Code : [`lib/correct/verdict.ts`](lib/correct/verdict.ts), couleurs :
+[`constants/corrector.ts`](constants/corrector.ts) (`LEVEL_TONES`). L'app mobile reprend ces mêmes règles.
+
+**La base légale.** L'article 50 du Règlement (UE) 2024/1689 (AI Act) impose de signaler un texte généré ou manipulé par
+IA. Il exclut l'IA qui fait de **l'assistance à l'édition standard** sans modifier substantiellement le texte (voir
+aussi le considérant 133). La loi pose un critère **qualitatif** (la forme ou le fond) et **aucun pourcentage**.
+
+**Ce que CorrectAI en déduit.**
+
+1. Chaque modification est classée _forme_ (accent, casse, faute de frappe proche du mot d'origine, ponctuation, « ne »
+   de négation rétabli) ou _fond_ (mot ajouté, supprimé ou remplacé par un autre mot).
+2. Une seule modification de fond suffit : **mention « IA » conseillée** (couleur orange).
+3. Que des corrections de forme : le texte reste celui de l'auteur, **prêt à poster** (couleur verte), quel que soit
+   le pourcentage.
+
+**Le score** est un repère, pas un verdict : `100 - modifications / mots x 100`. Une modification compte pour un,
+qu'il s'agisse d'un accent ou d'un mot. Sur un texte court, un seul accent fait vite baisser le score (4 mots, 1
+accent : 75 %), d'où une couleur qui ne dépend pas du score.
+
+| Niveau                 | Quand                                                 | Couleur | Badge                   |
+| ---------------------- | ----------------------------------------------------- | ------- | ----------------------- |
+| Parfait !              | aucune modification                                   | vert    | Prêt à poster           |
+| Très bon !             | 1 ou 2 corrections de forme                           | vert    | Prêt à poster           |
+| Bonnes corrections     | 3 corrections de forme ou plus, score de 80 % ou plus | vert    | Prêt à poster           |
+| Nombreuses corrections | 3 corrections de forme ou plus, score sous 80 %       | vert    | Prêt à poster, à relire |
+| Reformulation détectée | au moins une modification de fond                     | orange  | Tag « IA » requis       |
+
+Les chiffres (80 %, 3 corrections) sont des **choix de CorrectAI** pour le confort de lecture (`REVIEW_THRESHOLD`,
+`REVIEW_MIN_FIXES`) : le conseil de relecture n'a aucune portée juridique. Le classement forme / fond est une
+interprétation de l'exception « assistance à l'édition », pas un avis juridique.
+
 ## Stack
 
 Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Material UI 9 derrière une API neutre · `next-intl` 4 ·

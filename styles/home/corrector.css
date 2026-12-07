@@ -1,7 +1,7 @@
 /* ===== CorrectAI: tool hero (.tool-hero) and the proofreading tool (.corrector*) ===== */
-/* Status colours used as TEXT by the tool (score band, "Modifié" flag): WCAG AA 4.5:1
-   (tests/e2e/a11y.spec.ts). The dark theme keeps --ok / --warn / --danger (>= 6:1 there); the
-   light theme takes darker shades of the same hues: >= 5.5:1 on white, >= 4.6:1 on --bg-1. */
+/* Status colours used as TEXT by the tool (verdict label: ok = form only, warn = rewording;
+   "Modifié" flag): WCAG AA 4.5:1 (tests/e2e/a11y.spec.ts). The dark theme keeps --ok / --warn
+   (>= 6:1 there); the light theme takes darker shades of the same hues: >= 5.5:1 on white, >= 4.6:1 on --bg-1. */
 /* Hero colours, checked by hand (axe cannot read text over the body's gradient): the title
    gradient is large bold text (3:1), the "AI" word normal text (4.5:1), both measured against
    the lightest point of the page background (--bg-0 under the accent glow).
@@ -13,7 +13,6 @@
     --tool-hero-ai: #ae61f8;
     --corrector-ok-text: var(--ok);
     --corrector-warn-text: var(--warn);
-    --corrector-danger-text: var(--danger);
 }
 [data-theme="light"] {
     --tool-hero-c1: #067fb4;
@@ -21,7 +20,6 @@
     --tool-hero-ai: #840ef4;
     --corrector-ok-text: #167656;
     --corrector-warn-text: #915e06;
-    --corrector-danger-text: #d30023;
 }
 .tool-hero {
     text-align: center;
@@ -206,9 +204,6 @@
 }
 .corrector-score--warning .corrector-score__band {
     color: var(--corrector-warn-text);
-}
-.corrector-score--error .corrector-score__band {
-    color: var(--corrector-danger-text);
 }
 .corrector-score__explain {
     margin: 0;

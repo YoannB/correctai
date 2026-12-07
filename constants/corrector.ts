@@ -11,5 +11,14 @@ export type ExampleId = (typeof EXAMPLE_IDS)[number];
 export const DEFAULT_EXAMPLE: ExampleId = "long";
 /** Agent file id (capabilities/agents/<id>.md). */
 export const CORRECT_AGENT_ID = "correct";
-/** Score bands (lib/text/similarity): 100 / 95-99 / 90-94 / below 90. */
-export const BAND_TONES = { perfect: "success", great: "success", good: "warning", low: "error" } as const;
+/**
+ * Colour of each verdict level (lib/correct/verdict → VerdictLevel). Form-only corrections stay
+ * green whatever the percentage (the text is still the author's); orange = rewording.
+ */
+export const LEVEL_TONES = {
+    perfect: "success",
+    great: "success",
+    good: "success",
+    low: "success",
+    reworded: "warning",
+} as const;

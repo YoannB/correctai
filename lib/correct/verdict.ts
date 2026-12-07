@@ -6,8 +6,13 @@ import { isPunctuation, isWhitespace, skeletonOf, type DiffOp } from "@/lib/text
 
 /** Similarity ratio (on skeletons) at or above which a word replacement is a FORM fix (typo). */
 export const FORM_RATIO = 0.6;
-/** Below this similarity (%), a form-only correction is still worth a careful re-read. */
-export const REVIEW_THRESHOLD = 90;
+/**
+ * Re-read advice (UX, not legal): a form-only correction below this similarity (%) AND with at
+ * least REVIEW_MIN_FIXES fixes. The minimum keeps short texts calm: one accent in four words
+ * is 75% but needs no re-read. Product choices (README: "Règles du verdict"), no law sets a figure.
+ */
+export const REVIEW_THRESHOLD = 80;
+export const REVIEW_MIN_FIXES = 3;
 
 export type EditKind = "none" | "form" | "content";
 
@@ -121,7 +126,17 @@ export function classifyOps(ops: readonly DiffOp[]): EditKind[] {
     return kinds;
 }
 
+/**
+ * What the result shows (label key in messages → corrector.bands, tone in constants/corrector):
+ * driven by the KIND and NUMBER of edits, not by the percentage alone, so a short text with
+ * one accent fix stays "great". perfect = no edit; great = 1 to REVIEW_MIN_FIXES - 1 form
+ * fixes; good = more form fixes; low = form fixes with a re-read advised; reworded = any
+ * content edit (AI notice advised).
+ */
+export type VerdictLevel = "perfect" | "great" | "good" | "low" | "reworded";
+
 export interface Verdict {
+    level: VerdictLevel;
     formCount: number;
     contentCount: number;
     /** Any rewording => the AI touched the substance: an "AI-generated" label is advised. */
@@ -141,11 +156,15 @@ export function verdictFor(ops: DiffOp[], percent: number, reviewThreshold = REV
     }
     const requireAiTag = contentCount > 0;
     const readyToPost = !requireAiTag;
-    return {
-        formCount,
-        contentCount,
-        requireAiTag,
-        readyToPost,
-        reviewAdvised: readyToPost && percent < reviewThreshold,
-    };
+    const reviewAdvised = readyToPost && formCount >= REVIEW_MIN_FIXES && percent < reviewThreshold;
+    const level: VerdictLevel = requireAiTag
+        ? "reworded"
+        : reviewAdvised
+          ? "low"
+          : formCount === 0
+            ? "perfect"
+            : formCount < REVIEW_MIN_FIXES
+              ? "great"
+              : "good";
+    return { level, formCount, contentCount, requireAiTag, readyToPost, reviewAdvised };
 }

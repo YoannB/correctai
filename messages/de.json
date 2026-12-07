@@ -431,6 +431,10 @@
             "low": {
                 "label": "Viele Korrekturen",
                 "message": "Viele Rechtschreibfehler korrigiert."
+            },
+            "reworded": {
+                "label": "Umformulierung erkannt",
+                "message": "Sinn oder Stimme des Textes wurden verändert."
             }
         },
         "counts": "{form, plural, =0 {0 Formkorrekturen} one {# Formkorrektur} other {# Formkorrekturen}} | {content, plural, =0 {0 Umformulierungen} one {# Umformulierung} other {# Umformulierungen}}",
